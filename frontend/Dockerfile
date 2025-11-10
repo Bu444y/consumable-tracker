@@ -1,29 +1,27 @@
 # Build stage
 FROM node:18-alpine as build
 
-# Add DNS resolution fix
-RUN echo 'hosts: files dns' >> /etc/nsswitch.conf
-
 WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies with retry logic
-RUN npm config set registry https://registry.npmjs.org/ && \
-    npm cache clean --force && \
-    npm install --legacy-peer-deps --verbose || \
-    (sleep 5 && npm install --legacy-peer-deps --verbose) || \
-    (sleep 10 && npm install --legacy-peer-deps --verbose)
+# Install dependencies
+RUN npm ci --legacy-peer-deps
 
-# Copy source and build
+# Copy source files (including Tailwind configs)
 COPY . .
+
+# Build the application
 RUN npm run build
 
 # Production stage
 FROM nginx:alpine
 
+# Copy built app
 COPY --from=build /app/build /usr/share/nginx/html
+
+# Copy nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
