@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Consumable Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn" aria-label="Toggle menu">☰</button>
+        <h1>Consumable Tracker</h1>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+      </header>
+
+      <div class="layout">
+        <aside id="sidebar" class="sidebar">
+          <section>
+            <div class="sidebar-header">
+              <h2>Consumables</h2>
+              <button class="icon-btn small" data-add-category="consumable" aria-label="Add consumable category">+</button>
+            </div>
+            <ul id="consumable-categories" class="category-list"></ul>
+          </section>
+
+          <section>
+            <div class="sidebar-header">
+              <h2>Tasks</h2>
+              <button class="icon-btn small" data-add-category="task" aria-label="Add task category">+</button>
+            </div>
+            <ul id="task-categories" class="category-list"></ul>
+          </section>
+        </aside>
+
+        <main class="content">
+          <div class="content-header">
+            <div>
+              <h2 id="view-title">All Consumables</h2>
+              <p id="view-subtitle" class="muted"></p>
+            </div>
+            <div class="content-actions">
+              <select id="sort-select" class="control"></select>
+              <button id="add-item" class="btn primary">Add</button>
+            </div>
+          </div>
+          <div id="items" class="items"></div>
+          <div id="empty-state" class="empty-state hidden">
+            <p>Nothing here yet.</p>
+            <button class="btn primary" id="empty-add">Add your first item</button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
